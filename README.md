@@ -4,7 +4,9 @@
 
 > **Ship offline desktop tools on physical USB drives without getting pirated or burned by fake-capacity flash drives: Ed25519 air-gapped machine-bound license signing/verification + SHA-256 real-capacity audit script.**
 
-[**中文说明 (README_CN)**](README_CN.md) · [**Work With Me**](#connect--custom-projects)
+[**中文说明 (README_CN)**](README_CN.md) · [**Quick Start**](#quick-start--usage) · [**Work With Me**](#connect--custom-projects)
+
+![usb-license-kit CLI Preview](assets/preview.png)
 
 ---
 
@@ -14,6 +16,36 @@
 2. **`verify_usb_capacity.sh`**: Physical USB flash drive authenticity & real-capacity checker (wraps `f3write`/`f3read` + random-block SHA-256 verification to catch fake expanded drives).
 3. **`test_usb_license.py`**: Automated unit & integration tests.
 4. **`compliance_manifest.md`**: Open-source license whitelist checklist (MIT/Apache vs. GPL boundary notes).
+
+## Quick Start / Usage
+
+```bash
+git clone https://github.com/HSG020/usb-license-kit.git
+cd usb-license-kit
+
+# 1. Generate an Ed25519 issuer keypair
+python3 usb_license_tool.py keygen --out-dir ./keys
+
+# 2. Read the target machine's SHA-256 hardware fingerprint
+DEV_HASH=$(python3 usb_license_tool.py fingerprint)
+
+# 3. Issue a 90-day hardware-bound offline license
+python3 usb_license_tool.py issue \
+  --private-key ./keys/issuer_private.pem \
+  --license-id LIC-2026-0001 \
+  --device-hash "$DEV_HASH" \
+  --tier usb_std \
+  --days 90 \
+  --out ./license.json
+
+# 4. Verify offline on the client (zero network calls)
+python3 usb_license_tool.py verify \
+  --public-key ./keys/issuer_public.pem \
+  --license ./license.json \
+  --device-hash "$DEV_HASH"
+```
+
+> Keep `issuer_private.pem` strictly offline and never bundle it with customer USB drives.
 
 ## Quick Verification
 

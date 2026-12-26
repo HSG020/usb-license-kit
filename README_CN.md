@@ -2,7 +2,37 @@
 
 > 面向离线工具分发与实体 U 盘交付的纯开源基础设施：Ed25519 离网机器码绑定签发/验签器 + 防扩容盘真容量校验脚本 + 开源合规白名单。
 
-[**English README**](README.md) · [**联系与定制合作**](#联系我与定制合作)
+[**English README**](README.md) · [**快速开始**](#快速开始与常用命令) · [**联系与定制合作**](#联系我与定制合作)
+
+![usb-license-kit 命令行预览](assets/preview.png)
+
+## 快速开始与常用命令
+
+```bash
+git clone https://github.com/HSG020/usb-license-kit.git
+cd usb-license-kit
+
+# 1. 生成 Ed25519 签发密钥对（私钥仅保留在签发机离线保管）
+python3 usb_license_tool.py keygen --out-dir ./keys
+
+# 2. 读取目标设备的脱敏 SHA-256 硬件指纹
+DEV_HASH=$(python3 usb_license_tool.py fingerprint)
+
+# 3. 签发 90 天机器码绑定离线授权令牌
+python3 usb_license_tool.py issue \
+  --private-key ./keys/issuer_private.pem \
+  --license-id LIC-2026-0001 \
+  --device-hash "$DEV_HASH" \
+  --tier usb_std \
+  --days 90 \
+  --out ./license.json
+
+# 4. 客户端零网络离线验签
+python3 usb_license_tool.py verify \
+  --public-key ./keys/issuer_public.pem \
+  --license ./license.json \
+  --device-hash "$DEV_HASH"
+```
 
 ## 快速自检
 
