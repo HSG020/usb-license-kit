@@ -1,0 +1,47 @@
+# usb-license-kit — Offline Ed25519 Hardware-Bound License & Fake-USB Capacity Audit Kit
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
+
+> **Ship offline desktop tools on physical USB drives without getting pirated or burned by fake-capacity flash drives: Ed25519 air-gapped machine-bound license signing/verification + SHA-256 real-capacity audit script.**
+
+[**中文说明 (README_CN)**](README_CN.md) · [**Work With Me**](#connect--custom-projects)
+
+---
+
+## Included Tools
+
+1. **`usb_license_tool.py`**: Ed25519 offline license issuer & verifier with hardware fingerprint binding and configurable expiry windows (no license server required).
+2. **`verify_usb_capacity.sh`**: Physical USB flash drive authenticity & real-capacity checker (wraps `f3write`/`f3read` + random-block SHA-256 verification to catch fake expanded drives).
+3. **`test_usb_license.py`**: Automated unit & integration tests.
+4. **`compliance_manifest.md`**: Open-source license whitelist checklist (MIT/Apache vs. GPL boundary notes).
+
+## Quick Verification
+
+```bash
+python3 test_usb_license.py
+bash verify_usb_capacity.sh --check-only
+```
+
+---
+
+<!-- CONTACT:START -->
+## Connect & Custom Projects
+
+I open-source practical everyday tools freely so more builders can ship faster — while focusing my studio work on high-leverage custom builds: **AI workflow & agent systems, executive data cockpits, B2B product demo films, and interactive 3D/WebAR showcases**.
+
+If this repo helped you, drop a ⭐ — and if you have a real business problem worth solving together, reach out anytime:
+
+- **X / Twitter**: [@shbow77](https://x.com/shbow77) *(daily open-source drops, live build breakdowns & AI experiments)*
+- **WeChat (微信)**: `DMTGAI20` *(note your project or "GitHub" when adding)*
+- **Business Email**: [kanye@studio.kanyebow.com](mailto:kanye@studio.kanyebow.com)
+- **Website & Portfolio**: [kanyebow.com](https://kanyebow.com) · [travisbow.com](https://travisbow.com)
+- **390 Live Interactive Demos**: [demo.kanyebow.com](https://demo.kanyebow.com)
+- **Case Studies & Showreel**: [stack.travisbow.com/cases](https://stack.travisbow.com/cases)
+- **中文自媒体通道**：微信公众号「**破维新境**」（回复 `开发` / `合作` / `学习` / `清单`）｜视频号「**黑士怪**」｜小红书「**小黑挖金机**」
+<!-- CONTACT:END -->
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
